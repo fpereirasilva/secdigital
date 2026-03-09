@@ -3,56 +3,64 @@
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import Link from "next/link";
-import {
-  Monitor, Search, Image, MapPin, BarChart3, Clock,
-  FileText, FolderTree, ArrowRight, Play, ScanFace
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 
 const screenshots = [
   {
-    icon: FolderTree,
-    title: "Árvore de Evidências",
-    desc: "Navegação hierárquica pelas fontes de evidência com visualização de estrutura de pastas, bookmarks e categorias.",
+    img: "https://github.com/sepinf-inc/IPED/assets/7276994/bf29b44a-a924-4c65-845c-6282a4b91861",
+    title: "Processamento",
+    desc: "Painel de processamento com estatísticas em tempo real, tempos por tarefa, parsers ativos e workers paralelos.",
   },
   {
-    icon: Search,
-    title: "Busca Avançada",
-    desc: "Interface de busca com suporte a operadores booleanos, filtros por tipo, data, tamanho e metadados.",
+    img: "https://github.com/sepinf-inc/IPED/assets/7276994/5fca2b65-6763-4bc1-9284-604c8b325d54",
+    title: "Análise e Busca",
+    desc: "Interface completa com árvore de categorias, tabela de resultados, visualizador hex/texto/metadados e preview de documentos.",
   },
   {
-    icon: Image,
-    title: "Galeria de Imagens",
-    desc: "Visualização em grade de todas as imagens encontradas com filtros de similaridade e detecção de conteúdo.",
+    img: "https://github.com/sepinf-inc/IPED/assets/7276994/4d908fe5-6cb1-443b-96fa-d937fa1d2e2d",
+    title: "Galeria e Data Carving",
+    desc: "Visualização em galeria de arquivos recuperados por data carving com thumbnails de vídeo e filtros por tipo.",
   },
   {
-    icon: Monitor,
-    title: "Visualizador Hexadecimal",
-    desc: "Inspeção de dados brutos em nível de bytes para análise forense detalhada de qualquer arquivo.",
+    img: "https://github.com/sepinf-inc/IPED/assets/7276994/db34adc7-d7b9-4b56-8a35-99e095380d0b",
+    title: "Expressões Regulares",
+    desc: "Resultados de busca por regex com detecção de e-mails, CPF, cartões de crédito, criptomoedas e mais.",
   },
   {
-    icon: MapPin,
+    img: "https://github.com/sepinf-inc/IPED/assets/7276994/279b9280-3a72-484a-8aed-e4d015df196f",
     title: "Mapa Georreferenciado",
-    desc: "Localização de evidências no mapa com dados GPS extraídos de fotos, documentos e metadados.",
+    desc: "Localização de evidências no mapa mundial com dados GPS extraídos de fotos e metadados.",
   },
   {
-    icon: Clock,
-    title: "Linha do Tempo",
-    desc: "Visualização cronológica de todos os eventos detectados com filtragem por tipo e período.",
+    img: "https://github.com/sepinf-inc/IPED/assets/7276994/8b164948-fa36-47b8-a249-f64547a36b28",
+    title: "Links de Comunicação",
+    desc: "Análise de vínculos entre contatos, chamadas telefônicas, e-mails e mensagens instantâneas.",
   },
   {
-    icon: BarChart3,
-    title: "Grafo de Comunicações",
-    desc: "Análise visual de vínculos entre contatos, chamadas, e-mails e mensagens instantâneas.",
-  },
-  {
-    icon: ScanFace,
+    img: "https://github.com/sepinf-inc/IPED/assets/7276994/d9b37060-afa4-4e9b-ae55-a9d8413ac43a",
     title: "Reconhecimento Facial",
-    desc: "Interface de busca por faces com score de similaridade e agrupamento automático.",
+    desc: "Busca por faces com score de similaridade, agrupamento automático e detecção otimizada sem GPU.",
   },
   {
-    icon: FileText,
-    title: "Visualizador de Documentos",
-    desc: "Renderização de documentos, e-mails e conversas de chat com metadados completos.",
+    img: "https://github.com/sepinf-inc/IPED/assets/7276994/ebded2ad-f88d-43c8-9699-66e498c9939c",
+    title: "Transcrição de Áudio",
+    desc: "Transcrição automática de áudios usando Whisper com suporte a mais de 70 idiomas.",
+  },
+  {
+    img: "https://github.com/sepinf-inc/IPED/assets/7276994/011657e3-8ff2-4105-b3c2-116980772fc0",
+    title: "Linha do Tempo",
+    desc: "Visualização cronológica unificada de todos os eventos detectados com filtragem por tipo e período.",
+  },
+  {
+    img: "https://github.com/sepinf-inc/IPED/assets/7276994/81df1c18-361d-49f1-b755-36520437803a",
+    title: "Gráfico Temporal",
+    desc: "Distribuição temporal de eventos para identificar padrões e períodos de atividade.",
+  },
+  {
+    img: "https://github.com/sepinf-inc/IPED/assets/7276994/e1f47b15-ba89-4436-9291-7ec354ef2b57",
+    title: "Correlação de Eventos",
+    desc: "Correlação temporal das ações de múltiplos suspeitos e atividades ilícitas.",
   },
 ];
 
@@ -80,9 +88,25 @@ const workflows = [
 ];
 
 export default function Demo() {
+  const [lightbox, setLightbox] = useState<string | null>(null);
+
   return (
     <>
       <Header />
+
+      {/* Lightbox */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 cursor-pointer"
+          onClick={() => setLightbox(null)}
+        >
+          <img
+            src={lightbox}
+            alt="IPED Screenshot"
+            className="max-w-full max-h-full object-contain rounded-lg"
+          />
+        </div>
+      )}
 
       {/* Hero */}
       <section className="relative pt-32 pb-16 overflow-hidden">
@@ -133,15 +157,24 @@ export default function Demo() {
             Conheça as principais telas e ferramentas disponíveis na interface do IPED.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {screenshots.map((screen) => (
               <div
                 key={screen.title}
-                className="group p-6 bg-slate-900/50 border border-slate-800 rounded-2xl hover:border-blue-500/30 transition-all duration-300"
+                className="group p-4 bg-slate-900/50 border border-slate-800 rounded-2xl hover:border-blue-500/30 transition-all duration-300"
               >
-                {/* Mock screen area */}
-                <div className="bg-slate-800/50 rounded-xl p-4 mb-4 aspect-video flex items-center justify-center border border-slate-700/50">
-                  <screen.icon className="w-12 h-12 text-blue-400/40 group-hover:text-cyan-400/60 transition-colors" />
+                {/* Real screenshot */}
+                <div
+                  className="rounded-xl overflow-hidden mb-4 cursor-pointer border border-slate-700/50 hover:border-blue-500/50 transition-colors"
+                  onClick={() => setLightbox(screen.img)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={screen.img}
+                    alt={screen.title}
+                    className="w-full h-auto object-cover"
+                    loading="lazy"
+                  />
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-2">{screen.title}</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">{screen.desc}</p>
