@@ -8,6 +8,7 @@ const navigation = [
   { name: "Início", href: "/" },
   { name: "Funcionalidades", href: "/funcionalidades" },
   { name: "Demonstração", href: "/demo" },
+  { name: "Curso", href: "/curso" },
   { name: "Sobre", href: "/sobre" },
   { name: "Contato", href: "/contato" },
 ];
