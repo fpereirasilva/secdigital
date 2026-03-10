@@ -3,8 +3,28 @@ import Footer from "../../components/Footer";
 import Link from "next/link";
 import {
   Shield, Users, Award, Globe, BookOpen, Scale,
-  ArrowRight, CheckCircle2, ExternalLink
+  ArrowRight, CheckCircle2, ExternalLink, Linkedin
 } from "lucide-react";
+
+const team = [
+  {
+    name: "Paulo Cruz",
+    role: "Fundador & Consultor de Segurança",
+    site: "https://pccruz.com.br",
+    linkedin: "https://www.linkedin.com/in/pccruz/",
+  },
+  {
+    name: "Fábio Silva",
+    role: "Fundador & Consultor de Segurança",
+    site: "https://fabiosilva.com.br",
+    linkedin: "https://www.linkedin.com/in/silvapfabio/",
+  },
+  {
+    name: "Glaucio Pires Pontes",
+    role: "Apoiador & Consultor de Segurança",
+    linkedin: "https://www.linkedin.com/in/glaciuspts/",
+  },
+];
 
 const timeline = [
   {
@@ -78,11 +98,11 @@ export default function Sobre() {
         <div className="absolute inset-0 bg-gradient-to-b from-blue-950/20 to-transparent" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-            Sobre o <span className="gradient-text">IPED</span>
+            Sobre a <span className="gradient-text">SecDigital</span>
           </h1>
           <p className="text-xl text-slate-400 max-w-3xl mx-auto">
-            Indexador e Processador de Evidências Digitais — ferramenta forense de
-            referência desenvolvida pela Polícia Federal do Brasil.
+            Consultoria especializada em segurança digital e forense computacional,
+            sediada em São Paulo, SP.
           </p>
         </div>
       </section>
@@ -92,26 +112,26 @@ export default function Sobre() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="prose prose-invert max-w-none">
             <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-8 sm:p-12">
-              <h2 className="text-2xl font-bold text-white mb-6">O que é o IPED?</h2>
+              <h2 className="text-2xl font-bold text-white mb-6">Quem somos</h2>
               <div className="space-y-4 text-slate-300 leading-relaxed">
                 <p>
-                  O <strong className="text-white">IPED (Indexador e Processador de Evidências Digitais)</strong> é
-                  uma ferramenta forense digital open source criada por peritos da Polícia Federal do Brasil.
-                  Foi projetado para processar e analisar grandes volumes de dados em investigações criminais.
+                  A <strong className="text-white">SecDigital</strong> é uma iniciativa de consultores de segurança
+                  especializados em forense digital, análise de evidências e proteção da informação,
+                  sediada na cidade de <strong className="text-white">São Paulo, SP</strong>.
                 </p>
                 <p>
-                  A ferramenta é capaz de processar diferentes tipos de imagens forenses, incluindo
-                  RAW/DD, E01/EX01, VHD/VHDX, VMDK, AD1, UFDR, e também pastas do sistema de arquivos
-                  diretamente. Suporta o processamento de mais de 400GB por hora em hardware moderno.
+                  Trabalhamos com o <strong className="text-white">IPED (Indexador e Processador de Evidências Digitais)</strong>,
+                  ferramenta forense open source criada pela Polícia Federal do Brasil, oferecendo
+                  implantação, treinamento, suporte técnico e consultoria especializada.
                 </p>
                 <p>
-                  Após o processamento, o IPED oferece uma interface gráfica sofisticada com busca
-                  por palavras-chave, galeria de imagens, visualização geográfica, linha do tempo,
-                  análise de vínculos e muitas outras ferramentas especializadas.
+                  Nossa equipe combina experiência prática em investigações digitais com profundo
+                  conhecimento técnico da ferramenta, garantindo que nossos clientes extraiam o
+                  máximo potencial do IPED em seus processos de perícia e auditoria.
                 </p>
                 <p>
-                  Desde sua liberação como software livre, o IPED tem sido adotado por forças policiais,
-                  ministérios públicos, órgãos de controle e empresas de segurança em diversos países.
+                  Atendemos órgãos públicos, forças policiais, ministérios públicos e empresas
+                  privadas em todo o território nacional, com serviços presenciais e remotos.
                 </p>
               </div>
             </div>
@@ -160,8 +180,51 @@ export default function Sobre() {
         </div>
       </section>
 
-      {/* Use Cases */}
+      {/* Team */}
       <section className="py-16 bg-slate-900/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-white text-center mb-4">Nossa Equipe</h2>
+          <p className="text-slate-400 text-center max-w-2xl mx-auto mb-12">
+            Profissionais com experiência em segurança digital e forense computacional.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {team.map((member) => (
+              <div key={member.name} className="p-6 bg-slate-900/50 border border-slate-800 rounded-2xl text-center hover:border-blue-500/30 transition-all">
+                <div className="w-16 h-16 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Users className="w-8 h-8 text-cyan-400" />
+                </div>
+                <h3 className="text-lg font-semibold text-white mb-1">{member.name}</h3>
+                <p className="text-slate-400 text-sm mb-4">{member.role}</p>
+                <div className="flex items-center justify-center gap-3">
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-lg text-blue-400 text-xs hover:bg-blue-500/20 transition-colors"
+                  >
+                    <Linkedin className="w-3.5 h-3.5" />
+                    LinkedIn
+                  </a>
+                  {member.site && (
+                    <a
+                      href={member.site}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800/50 border border-slate-700 rounded-lg text-slate-300 text-xs hover:border-cyan-500/30 hover:text-cyan-400 transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      Site
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Use Cases */}
+      <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>

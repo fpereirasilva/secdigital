@@ -17,8 +17,8 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Localização",
-    value: "Brasília, DF — Brasil",
-    desc: "Atendimento remoto em todo o território nacional",
+    value: "São Paulo, SP — Brasil",
+    desc: "Atendimento presencial e remoto em todo o território nacional",
   },
   {
     icon: Clock,

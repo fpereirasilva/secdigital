@@ -63,7 +63,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2 text-slate-400 text-sm">
                 <MapPin className="w-4 h-4 text-cyan-400" />
-                Brasil
+                São Paulo, SP — Brasil
               </li>
               <li className="flex items-center gap-2 text-slate-400 text-sm">
                 <Github className="w-4 h-4 text-cyan-400" />
@@ -80,7 +80,7 @@ export default function Footer() {
             © {new Date().getFullYear()} SecDigital. Todos os direitos reservados.
           </p>
           <p className="text-slate-600 text-xs">
-            Powered by IPED — Indexador e Processador de Evidências Digitais
+            Uma iniciativa de Paulo Cruz, Fábio Silva & Glaucio Pires Pontes — Powered by IPED
           </p>
         </div>
       </div>
